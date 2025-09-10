@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "XuVqegZngIgi3Xf1V5UxjkDcKntzyvh3FmtCZg7lh4U=",
+  "Source": "PusulaOBS.API",
+  "BasePath": "_content/PusulaOBS.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/PusulaOBS.API.props" />
+</Project>
