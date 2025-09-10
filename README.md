@@ -1,4 +1,4 @@
-# 🎓 Pusula Öğrenci Bilgi Sistemi (OBS)
+# 🎓 Pusula Öğrenci Bilgi Sistemi
 
 ## 📋 Proje Açıklaması
 
@@ -34,7 +34,7 @@ Pusula Öğrenci Bilgi Sistemi, .NET 9, Entity Framework Core ve PostgreSQL kull
 ### 1. Projeyi Klonlayın
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/muharremergun/PusulaObsCase.git
 cd PusulaObsCase
 ```
 
@@ -130,100 +130,6 @@ Sistemde **Register** özelliği bulunmaktadır. Yeni kullanıcılar:
 - Kayıt sonrası giriş yapabilir
 - Otomatik olarak gerekli tablolara eklenir
 
-## 🔧 API Endpoints
-
-### Authentication
-- `POST /api/auth/login` - Kullanıcı girişi
-- `POST /api/auth/register` - Kullanıcı kaydı
-
-### Students
-- `GET /api/students` - Tüm öğrencileri listele
-- `POST /api/students` - Yeni öğrenci oluştur
-- `PUT /api/students/{id}` - Öğrenci güncelle
-- `DELETE /api/students/{id}` - Öğrenci sil
-- `GET /api/students/{id}/grades` - Öğrenci notları
-
-### Teachers
-- `GET /api/teachers` - Tüm öğretmenleri listele
-- `POST /api/teachers` - Yeni öğretmen oluştur
-- `PUT /api/teachers/{id}` - Öğretmen güncelle
-- `DELETE /api/teachers/{id}` - Öğretmen sil
-- `GET /api/teachers/{id}/courses` - Öğretmen dersleri
-
-### Courses
-- `GET /api/courses` - Tüm dersleri listele
-- `POST /api/courses` - Yeni ders oluştur
-- `PUT /api/courses/{id}` - Ders güncelle
-- `DELETE /api/courses/{id}` - Ders sil
-- `GET /api/courses/{id}/students` - Ders öğrencileri
-- `POST /api/courses/{id}/enroll` - Öğrenci kaydı
-- `DELETE /api/courses/{id}/students/{studentId}` - Öğrenci çıkarma
-- `PUT /api/courses/{id}/students/{studentId}/grade` - Not verme
-- `PUT /api/courses/{id}/students/{studentId}/comment` - Yorum yapma
-
-### Attendance
-- `GET /api/attendance/student/{studentId}` - Öğrenci devamsızlıkları
-- `GET /api/attendance/course/{courseId}` - Ders devamsızlıkları
-- `POST /api/attendance` - Devamsızlık kaydı oluştur
-
-## 📱 Kullanım
-
-### 🔐 Giriş ve Kayıt
-1. **Kayıt Olun**: "Kayıt olun" linkine tıklayarak yeni hesap oluşturun
-2. **Giriş Yapın**: Test kullanıcılarından biri ile giriş yapın
-
-### 👑 Admin Paneli
-- Tüm öğrenci ve öğretmen işlemleri
-- Ders oluşturma ve yönetimi
-- Sistem yönetimi
-
-### 👨‍🏫 Öğretmen Paneli
-- Kendi derslerini görme ve yönetme
-- Öğrenci ekleme/çıkarma
-- Not verme ve yorumlama
-- Devamsızlık kaydı
-
-### 👨‍🎓 Öğrenci Paneli
-- Kendi bilgilerini görüntüleme
-- Notlarını görme
-- Öğretmen yorumlarını görme
-- Devamsızlık durumunu görme
-
-## 🗄️ Veritabanı Yapısı
-
-### Tablolar
-- **Users**: Kullanıcı bilgileri
-- **Students**: Öğrenci bilgileri
-- **Teachers**: Öğretmen bilgileri
-- **Courses**: Ders bilgileri
-- **Enrollments**: Öğrenci-ders kayıtları
-- **Attendances**: Devamsızlık kayıtları
-
-### İlişkiler
-- User → Student (1:1)
-- User → Teacher (1:1)
-- Teacher → Course (1:N)
-- Student → Enrollment (1:N)
-- Course → Enrollment (1:N)
-- Student → Attendance (1:N)
-- Course → Attendance (1:N)
-
-## 🔐 Güvenlik
-
-### Şifre Hashleme
-Sistem BCrypt algoritması kullanarak şifreleri güvenli bir şekilde hashler:
-
-- **Yeni kullanıcılar**: Şifreler otomatik olarak hashlenir
-- **Mevcut kullanıcılar**: Şifreler script ile hashlenmiştir
-- **Giriş doğrulama**: BCrypt ile şifre kontrolü yapılır
-
-### Şifre Hashleme Script'i
-Mevcut şifreleri hashlemek için:
-```bash
-cd Backend/PusulaOBS.API/Scripts
-dotnet run
-```
-
 ## 🚨 Sorun Giderme
 
 ### Port Çakışması
@@ -253,55 +159,25 @@ dotnet ef database drop
 dotnet ef database update
 ```
 
-### Şifre Hashleme Hatası
-```bash
-# Şifre hashleme script'ini çalıştırın
-cd Backend/PusulaOBS.API/Scripts
-dotnet run
-```
+## 📱 Kullanım
 
-## 🏆 Yapılan Bonus Görevler
+### 🔐 Giriş ve Kayıt
+1. **Kayıt Olun**: "Kayıt olun" linkine tıklayarak yeni hesap oluşturun
+2. **Giriş Yapın**: Test kullanıcılarından biri ile giriş yapın
 
-### 🔐 Güvenlik Özellikleri
-- **BCrypt Şifre Hashleme**: Tüm şifreler güvenli şekilde hashlenir
-- **Şifre Hashleme Script'i**: Mevcut şifreleri güvenli hale getiren otomatik script
-- **Role-Based Access Control (RBAC)**: Detaylı yetki yönetimi
+### 👑 Admin Paneli
+- Tüm öğrenci ve öğretmen işlemleri
+- Ders oluşturma ve yönetimi
+- Sistem yönetimi
 
-### 📊 Gelişmiş Özellikler
-- **Devamsızlık Takibi**: 4 farklı durum (Present, Absent, Excused, Late)
-- **Öğretmen Yorumları**: Öğrenci panelinde öğretmen yorumlarını görme
-- **Ders Durumu Yönetimi**: Ders başladı, bitti, iptal edildi durumları
-- **Öğrenci Re-enrollment**: Dersten çıkarılan öğrencilerin tekrar kaydı
+### 👨‍🏫 Öğretmen Paneli
+- Kendi derslerini görme ve yönetme
+- Öğrenci ekleme/çıkarma
+- Not verme ve yorumlama
+- Devamsızlık kaydı
 
-### 🎨 Kullanıcı Deneyimi
-- **Responsive Tasarım**: Modern ve kullanıcı dostu arayüz
-- **Toast Bildirimleri**: Kullanıcı geri bildirimleri
-- **Modal Sistemleri**: Dinamik form ve seçim modalları
-- **Cache Busting**: Otomatik dosya güncelleme sistemi
-
-### 🔧 Teknik İyileştirmeler
-- **Entity Framework Core**: Modern ORM kullanımı
-- **Async/Await Pattern**: Performans optimizasyonu
-- **Repository Pattern**: Temiz kod mimarisi
-- **DTO Pattern**: Güvenli veri transferi
-- **Migration Sistemi**: Veritabanı versiyon yönetimi
-
-### 📱 Frontend Özellikleri
-- **Dinamik İçerik**: Rol bazlı sayfa içerikleri
-- **Form Validasyonu**: Client-side ve server-side validasyon
-- **Error Handling**: Kapsamlı hata yönetimi
-- **Loading States**: Kullanıcı deneyimi iyileştirmeleri
-
-### 🗄️ Veritabanı Özellikleri
-- **PostgreSQL Entegrasyonu**: Production-ready veritabanı
-- **Foreign Key Constraints**: Veri bütünlüğü
-- **Indexing**: Performans optimizasyonu
-- **Soft Delete**: Güvenli veri silme
-
-## 📄 Lisans
-
-Bu proje eğitim amaçlı geliştirilmiştir.
-
-## 👨‍💻 Geliştirici
-
-Pusula Öğrenci Bilgi Sistemi - .NET 9 & PostgreSQL
+### 👨‍🎓 Öğrenci Paneli
+- Kendi bilgilerini görüntüleme
+- Notlarını görme
+- Öğretmen yorumlarını görme
+- Devamsızlık durumunu görme
