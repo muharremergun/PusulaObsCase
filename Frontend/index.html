@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusula Öğrenci Yönetim Sistemi</title>
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Pusula ÖYS</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link" onclick="showSection('login')">Giriş</a>
+                <a href="#" class="nav-link" onclick="showSection('register')">Kayıt Ol</a>
+                <a href="#" class="nav-link" onclick="showSection('dashboard')" id="dashboardLink" style="display: none;">Panel</a>
+                <a href="#" class="nav-link" onclick="logout()" id="logoutLink" style="display: none;">Çıkış</a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Login Section -->
+        <section id="login" class="section active">
+            <div class="container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <h2>Giriş Yap</h2>
+                    </div>
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">E-posta</label>
+                            <input type="email" id="loginEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Şifre</label>
+                            <input type="password" id="loginPassword" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Giriş Yap</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Hesabınız yok mu? <a href="#" onclick="showSection('register')">Kayıt olun</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register" class="section">
+            <div class="container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h2>Kayıt Ol</h2>
+                    </div>
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="regFirstName">Ad</label>
+                                <input type="text" id="regFirstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regLastName">Soyad</label>
+                                <input type="text" id="regLastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">E-posta</label>
+                            <input type="email" id="regEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Şifre</label>
+                            <input type="password" id="regPassword" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regRole">Rol Seçiniz</label>
+                            <select id="regRole" name="role" required>
+                                <option value="">Rol seçiniz</option>
+                                <option value="Student">Öğrenci</option>
+                                <option value="Teacher">Öğretmen</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Zaten hesabınız var mı? <a href="#" onclick="showSection('login')">Giriş yapın</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Hoş Geldiniz, <span id="userName"></span></h2>
+                    <div class="user-info">
+                        <span id="userEmail"></span>
+                    </div>
+                </div>
+
+                <!-- Role-based Content -->
+                <div id="adminContent" class="role-content" style="display: none;">
+                    <div class="admin-section">
+                        <h3>Admin Paneli</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="showStudentModal()">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Öğrenci Ekle</span>
+                            </button>
+                            <button class="action-btn" onclick="showTeacherModal()">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Öğretmen Ekle</span>
+                            </button>
+                            <button class="action-btn" onclick="showCourseModal()">
+                                <i class="fas fa-book"></i>
+                                <span>Ders Ekle</span>
+                            </button>
+                            <button class="action-btn" onclick="loadAllStudents()">
+                                <i class="fas fa-users"></i>
+                                <span>Öğrenciler</span>
+                            </button>
+                            <button class="action-btn" onclick="loadAllTeachers()">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Öğretmenler</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Data Display Areas -->
+                        <div id="adminDataDisplay" class="data-display" style="display: none;">
+                            <div class="data-header">
+                                <h4 id="adminDataTitle"></h4>
+                                <button class="btn btn-secondary" onclick="hideDataDisplay('adminDataDisplay')">Kapat</button>
+                            </div>
+                            <div id="adminDataContent" class="data-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="teacherContent" class="role-content" style="display: none;">
+                    <div class="teacher-section">
+                        <h3>Öğretmen Paneli</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="showStudentModal()">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Öğrenci Ekle</span>
+                            </button>
+                            <button class="action-btn" onclick="loadAllStudents()">
+                                <i class="fas fa-users"></i>
+                                <span>Öğrenciler</span>
+                            </button>
+                            <button class="action-btn" onclick="loadMyCourses()">
+                                <i class="fas fa-book"></i>
+                                <span>Derslerim</span>
+                            </button>
+                            <button class="action-btn" onclick="showStudentSelectionModal()">
+                                <i class="fas fa-comment"></i>
+                                <span>Öğrenci Yorumla</span>
+                            </button>
+                            <button class="action-btn" onclick="showAttendanceModal()">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Devamsızlık Kaydı</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Data Display Areas -->
+                        <div id="teacherDataDisplay" class="data-display" style="display: none;">
+                            <div class="data-header">
+                                <h4 id="teacherDataTitle"></h4>
+                                <button class="btn btn-secondary" onclick="hideDataDisplay('teacherDataDisplay')">Kapat</button>
+                            </div>
+                            <div id="teacherDataContent" class="data-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="studentContent" class="role-content" style="display: none;">
+                    <div class="student-section">
+                        <h3>Öğrenci Paneli</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="loadStudentInfo()">
+                                <i class="fas fa-user"></i>
+                                <span>Bilgilerim</span>
+                            </button>
+                            <button class="action-btn" onclick="loadStudentCourses()">
+                                <i class="fas fa-book"></i>
+                                <span>Derslerim</span>
+                            </button>
+                            <button class="action-btn" onclick="loadStudentGrades()">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Notlarım</span>
+                            </button>
+                            <button class="action-btn" onclick="loadStudentComments()">
+                                <i class="fas fa-comments"></i>
+                                <span>Öğretmen Yorumları</span>
+                            </button>
+                            <button class="action-btn" onclick="loadStudentAttendance()">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Devamsızlık Durumum</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Data Display Areas -->
+                        <div id="studentDataDisplay" class="data-display" style="display: none;">
+                            <div class="data-header">
+                                <h4 id="studentDataTitle"></h4>
+                                <button class="btn btn-secondary" onclick="hideDataDisplay('studentDataDisplay')">Kapat</button>
+                            </div>
+                            <div id="studentDataContent" class="data-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Öğrenci Ekle</h3>
+                <span class="close" onclick="closeModal('studentModal')">&times;</span>
+            </div>
+            <form id="studentForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentFirstName">Ad</label>
+                        <input type="text" id="studentFirstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentLastName">Soyad</label>
+                        <input type="text" id="studentLastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">E-posta</label>
+                    <input type="email" id="studentEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentPassword">Şifre</label>
+                    <input type="password" id="studentPassword" name="password" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('studentModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Öğrenci Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher Modal -->
+    <div id="teacherModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Öğretmen Ekle</h3>
+                <span class="close" onclick="closeModal('teacherModal')">&times;</span>
+            </div>
+            <form id="teacherForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teacherFirstName">Ad</label>
+                        <input type="text" id="teacherFirstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherLastName">Soyad</label>
+                        <input type="text" id="teacherLastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="teacherEmail">E-posta</label>
+                    <input type="email" id="teacherEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacherPassword">Şifre</label>
+                    <input type="password" id="teacherPassword" name="password" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('teacherModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Öğretmen Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ders Ekle</h3>
+                <span class="close" onclick="closeModal('courseModal')">&times;</span>
+            </div>
+            <form id="courseForm" class="modal-form">
+                <div class="form-group">
+                    <label for="courseCode">Ders Kodu</label>
+                    <input type="text" id="courseCode" name="courseCode" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseName">Ders Adı</label>
+                    <input type="text" id="courseName" name="courseName" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDescription">Açıklama</label>
+                    <textarea id="courseDescription" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="courseTeacher">Öğretmen</label>
+                    <select id="courseTeacher" name="teacherId" required>
+                        <option value="">Öğretmen Seçin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="courseCredit">Kredi</label>
+                    <input type="number" id="courseCredit" name="credit" min="1" max="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDepartment">Bölüm</label>
+                    <input type="text" id="courseDepartment" name="department" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('courseModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Ders Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Enroll Student Modal -->
+    <div id="enrollStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Öğrenci Kaydet</h3>
+                <span class="close" onclick="closeModal('enrollStudentModal')">&times;</span>
+            </div>
+            <form id="enrollStudentForm" class="modal-form" onsubmit="handleStudentEnrollment(event)">
+                <input type="hidden" id="enrollCourseId" name="courseId">
+                <div class="form-group">
+                    <label for="enrollStudentSelect">Öğrenci Seçin</label>
+                    <select id="enrollStudentSelect" name="studentId" required>
+                        <option value="">Öğrenci Seçin</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('enrollStudentModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Öğrenci Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Status Modal -->
+    <div id="courseStatusModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ders Durumu Güncelle</h3>
+                <span class="close" onclick="closeModal('courseStatusModal')">&times;</span>
+            </div>
+            <form id="courseStatusForm" class="modal-form" onsubmit="handleCourseStatusUpdate(event)">
+                <input type="hidden" id="statusCourseId" name="courseId">
+                <div class="form-group">
+                    <label for="courseStatusSelect">Ders Durumu</label>
+                    <select id="courseStatusSelect" name="status" required>
+                        <option value="0">Başlamadı</option>
+                        <option value="1">Devam Ediyor</option>
+                        <option value="2">Tamamlandı</option>
+                        <option value="3">İptal Edildi</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('courseStatusModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Durumu Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Comment Modal -->
+    <div id="studentCommentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Öğrenci Yorumla</h3>
+                <span class="close" onclick="closeModal('studentCommentModal')">&times;</span>
+            </div>
+            <form id="studentCommentForm" class="modal-form" onsubmit="handleStudentComment(event)">
+                <input type="hidden" id="commentEnrollmentId" name="enrollmentId">
+                <input type="hidden" id="commentCourseId" name="courseId">
+                <div class="form-group">
+                    <label>Öğrenci:</label>
+                    <p id="commentStudentName" style="font-weight: bold; color: #333;"></p>
+                </div>
+                <div class="form-group">
+                    <label for="studentComment">Yorum</label>
+                    <textarea id="studentComment" name="comment" rows="4" placeholder="Öğrenci hakkında yorumunuzu yazın..." required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('studentCommentModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Yorumu Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Grade Modal -->
+    <div id="studentGradeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Öğrenci Not Ver</h3>
+                <span class="close" onclick="closeModal('studentGradeModal')">&times;</span>
+            </div>
+            <form id="studentGradeForm" class="modal-form" onsubmit="handleStudentGrade(event)">
+                <input type="hidden" id="gradeEnrollmentId" name="enrollmentId">
+                <input type="hidden" id="gradeCourseId" name="courseId">
+                <div class="form-group">
+                    <label>Öğrenci:</label>
+                    <p id="gradeStudentName" style="font-weight: bold; color: #333;"></p>
+                </div>
+                <div class="form-group">
+                    <label for="studentGrade">Not (0-100)</label>
+                    <input type="number" id="studentGrade" name="grade" min="0" max="100" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('studentGradeModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Notu Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="editStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Öğrenci Düzenle</h3>
+                <span class="close" onclick="closeModal('editStudentModal')">&times;</span>
+            </div>
+            <form id="editStudentForm" class="modal-form" onsubmit="handleStudentUpdate(event)">
+                <input type="hidden" id="editStudentId" name="id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentFirstName">Ad</label>
+                        <input type="text" id="editStudentFirstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStudentLastName">Soyad</label>
+                        <input type="text" id="editStudentLastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentEmail">E-posta</label>
+                    <input type="email" id="editStudentEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentDepartment">Bölüm</label>
+                    <input type="text" id="editStudentDepartment" name="department" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentClass">Sınıf</label>
+                    <input type="text" id="editStudentClass" name="class" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editStudentModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Teacher Modal -->
+    <div id="editTeacherModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Öğretmen Düzenle</h3>
+                <span class="close" onclick="closeModal('editTeacherModal')">&times;</span>
+            </div>
+            <form id="editTeacherForm" class="modal-form" onsubmit="handleTeacherUpdate(event)">
+                <input type="hidden" id="editTeacherId" name="id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editTeacherFirstName">Ad</label>
+                        <input type="text" id="editTeacherFirstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTeacherLastName">Soyad</label>
+                        <input type="text" id="editTeacherLastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editTeacherEmail">E-posta</label>
+                    <input type="email" id="editTeacherEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTeacherTitle">Ünvan</label>
+                    <input type="text" id="editTeacherTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTeacherDepartment">Bölüm</label>
+                    <input type="text" id="editTeacherDepartment" name="department" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editTeacherModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Devamsızlık Kaydı</h3>
+                <span class="close" onclick="closeModal('attendanceModal')">&times;</span>
+            </div>
+            <form id="attendanceForm" class="modal-form" onsubmit="handleAttendanceCreate(event)">
+                <div class="form-group">
+                    <label for="attendanceCourse">Ders Seçin</label>
+                    <select id="attendanceCourse" name="courseId" required onchange="loadCourseStudentsForAttendance()">
+                        <option value="">Ders Seçin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="attendanceStudent">Öğrenci Seçin</label>
+                    <select id="attendanceStudent" name="studentId" required>
+                        <option value="">Önce ders seçin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="attendanceDate">Tarih</label>
+                    <input type="date" id="attendanceDate" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="attendanceStatus">Devamsızlık Durumu</label>
+                    <select id="attendanceStatus" name="status" required>
+                        <option value="0">Mevcut</option>
+                        <option value="1">Devamsız</option>
+                        <option value="2">Mazeretli</option>
+                        <option value="3">Geç Geldi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="attendanceNote">Not (İsteğe bağlı)</label>
+                    <textarea id="attendanceNote" name="note" rows="3" placeholder="Devamsızlık sebebi veya açıklama..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('attendanceModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/app.js?v=31"></script>
+</body>
+</html>
