@@ -85,10 +85,16 @@ python3 -m http.server 8001
 
 Frontend `http://localhost:8001` adresinde çalışacaktır.
 
+## 🌐 Erişim Bilgileri
+
+- **Frontend**: http://localhost:8001
+- **Backend API**: http://localhost:5210
+- **Swagger/API Docs**: http://localhost:5210/swagger
+
 ## 👥 Kullanıcı Test Bilgileri
 
 ### 🔑 Admin Kullanıcısı
-- **Email**: `admin@pusula.edu.tr`
+- **Email**: `admin@test.com`
 - **Şifre**: `admin123`
 - **Rol**: Admin
 - **Yetkiler**: 
@@ -97,8 +103,8 @@ Frontend `http://localhost:8001` adresinde çalışacaktır.
   - Sistem yönetimi
 
 ### 👨‍🏫 Öğretmen Kullanıcıları
-- **Email**: `test.ogretmen@pusula.edu.tr`
-- **Şifre**: `123456`
+- **Email**: `teacher@test.com`
+- **Şifre**: `teacher123`
 - **Rol**: Öğretmen
 - **Yetkiler**: 
   - Kendi derslerini görme ve yönetme
@@ -106,29 +112,57 @@ Frontend `http://localhost:8001` adresinde çalışacaktır.
   - Not verme ve yorumlama
   - Devamsızlık kaydı
 
-- **Email**: `ahmet@pusula.edu.tr`
-- **Şifre**: `123456`
+- **Email**: `ayse@test.com`
+- **Şifre**: `ayse123`
+- **Rol**: Öğretmen
+
+- **Email**: `mehmet@test.com`
+- **Şifre**: `mehmet123`
 - **Rol**: Öğretmen
 
 ### 👨‍🎓 Öğrenci Kullanıcıları
-- **Email**: `test@pusula.edu.tr`
-- **Şifre**: `123456`
+- **Email**: `student@test.com`
+- **Şifre**: `student123`
 - **Rol**: Öğrenci
 - **Yetkiler**: 
   - Kendi bilgilerini görüntüleme
   - Notlarını görme
   - Öğretmen yorumlarını görme
   - Devamsızlık durumunu görme
+- **Mevcut Veriler**: Programlama Temelleri dersine kayıtlı, not: 85, yorum: "Çok başarılı bir öğrenci. Kodlama konusunda yetenekli."
 
-- **Email**: `emre@pusula.edu.tr`
-- **Şifre**: `123456`
+- **Email**: `zeynep@test.com`
+- **Şifre**: `zeynep123`
 - **Rol**: Öğrenci
+- **Mevcut Veriler**: Programlama Temelleri dersine kayıtlı, not: 92, yorum: "Mükemmel performans. Ödevleri zamanında teslim ediyor."
+
+- **Email**: `ali@test.com`
+- **Şifre**: `ali123`
+- **Rol**: Öğrenci
+- **Mevcut Veriler**: Programlama Temelleri dersine kayıtlı, not: 78, yorum: "İyi çalışıyor ama daha fazla pratik yapması gerekiyor."
 
 ### 🆕 Yeni Kullanıcı Kaydı
 Sistemde **Register** özelliği bulunmaktadır. Yeni kullanıcılar:
 - Öğrenci veya Öğretmen olarak kayıt olabilir
 - Kayıt sonrası giriş yapabilir
 - Otomatik olarak gerekli tablolara eklenir
+
+### 🌱 Seed Data (Hazır Test Verileri)
+Sistem otomatik olarak aşağıdaki test verilerini içerir:
+
+#### 📚 Dersler
+- **Programlama Temelleri (BM101)**: 4 kredi, Ahmet Öğretmen
+- **Veri Yapıları (BM201)**: 3 kredi, Ahmet Öğretmen
+
+#### 📝 Ders Kayıtları ve Notlar
+- **Emre Öğrenci**: Programlama Temelleri - Not: 85, Yorum: "Çok başarılı bir öğrenci. Kodlama konusunda yetenekli."
+- **Zeynep Öğrenci**: Programlama Temelleri - Not: 92, Yorum: "Mükemmel performans. Ödevleri zamanında teslim ediyor."
+- **Ali Öğrenci**: Programlama Temelleri - Not: 78, Yorum: "İyi çalışıyor ama daha fazla pratik yapması gerekiyor."
+
+#### 📅 Devamsızlık Kayıtları
+- **Emre**: 2 kez katıldı, 1 kez geç geldi
+- **Zeynep**: 2 kez katıldı, 1 kez mazeretli
+- **Ali**: 2 kez katıldı, 1 kez devamsız
 
 ## 🚨 Sorun Giderme
 

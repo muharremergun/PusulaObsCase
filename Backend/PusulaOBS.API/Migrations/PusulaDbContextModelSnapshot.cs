@@ -59,6 +59,107 @@ namespace PusulaOBS.API.Migrations
                     b.HasIndex("StudentId");
 
                     b.ToTable("Attendances");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Derse katıldı",
+                            Status = 0,
+                            StudentId = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "10 dakika geç geldi",
+                            Status = 3,
+                            StudentId = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 29, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Derse katıldı",
+                            Status = 0,
+                            StudentId = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Derse katıldı",
+                            Status = 0,
+                            StudentId = 2,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Derse katıldı",
+                            Status = 0,
+                            StudentId = 2,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 29, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Hastalık nedeniyle mazeretli",
+                            Status = 2,
+                            StudentId = 2,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Derse katıldı",
+                            Status = 0,
+                            StudentId = 3,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Devamsız",
+                            Status = 1,
+                            StudentId = 3,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Date = new DateTime(2024, 9, 29, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Note = "Derse katıldı",
+                            Status = 0,
+                            StudentId = 3,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("PusulaOBS.API.Models.Course", b =>
@@ -120,6 +221,40 @@ namespace PusulaOBS.API.Migrations
                     b.HasIndex("TeacherId");
 
                     b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CourseCode = "BM101",
+                            CourseName = "Programlama Temelleri",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Credits = 4,
+                            Department = "",
+                            Description = "Temel programlama kavramları ve C# dili",
+                            EndDate = new DateTime(2024, 12, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            StartDate = new DateTime(2024, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 1,
+                            TeacherId = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CourseCode = "BM201",
+                            CourseName = "Veri Yapıları",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Credits = 3,
+                            Department = "",
+                            Description = "Temel veri yapıları ve algoritmalar",
+                            EndDate = new DateTime(2025, 5, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            StartDate = new DateTime(2025, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 0,
+                            TeacherId = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("PusulaOBS.API.Models.Enrollment", b =>
@@ -163,6 +298,44 @@ namespace PusulaOBS.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Enrollments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Comment = "Çok başarılı bir öğrenci. Kodlama konusunda yetenekli.",
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EnrollmentDate = new DateTime(2024, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Grade = 85m,
+                            Status = 0,
+                            StudentId = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Comment = "Mükemmel performans. Ödevleri zamanında teslim ediyor.",
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EnrollmentDate = new DateTime(2024, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Grade = 92m,
+                            Status = 0,
+                            StudentId = 2,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Comment = "İyi çalışıyor ama daha fazla pratik yapması gerekiyor.",
+                            CourseId = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            EnrollmentDate = new DateTime(2024, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Grade = 78m,
+                            Status = 0,
+                            StudentId = 3,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("PusulaOBS.API.Models.Student", b =>
@@ -212,6 +385,44 @@ namespace PusulaOBS.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Students");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Class = "4. Sınıf",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Department = "Bilgisayar Mühendisliği",
+                            EnrollmentDate = new DateTime(2020, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            StudentNumber = "S001",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 5
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Class = "3. Sınıf",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Department = "Bilgisayar Mühendisliği",
+                            EnrollmentDate = new DateTime(2021, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            StudentNumber = "S002",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 6
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Class = "2. Sınıf",
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Department = "Matematik",
+                            EnrollmentDate = new DateTime(2022, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            StudentNumber = "S003",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 7
+                        });
                 });
 
             modelBuilder.Entity("PusulaOBS.API.Models.Teacher", b =>
@@ -261,6 +472,44 @@ namespace PusulaOBS.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Teachers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Department = "Bilgisayar Mühendisliği",
+                            EmployeeNumber = "T001",
+                            HireDate = new DateTime(2020, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Title = "Dr. Öğretim Üyesi",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Department = "Matematik",
+                            EmployeeNumber = "T002",
+                            HireDate = new DateTime(2019, 2, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Title = "Dr. Öğretim Üyesi",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Department = "Fizik",
+                            EmployeeNumber = "T003",
+                            HireDate = new DateTime(2018, 1, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Title = "Prof. Dr.",
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 4
+                        });
                 });
 
             modelBuilder.Entity("PusulaOBS.API.Models.User", b =>
@@ -329,6 +578,120 @@ namespace PusulaOBS.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "Admin Adresi, İstanbul",
+                            BirthDate = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@test.com",
+                            FirstName = "Admin",
+                            IdentityNumber = "11111111111",
+                            IsActive = true,
+                            LastName = "User",
+                            Password = "$2a$11$oT6H3LUpAlPVQnvmMM5JTO72YrRNbAiJrdX3z/X9NPxet4J2xHTZu",
+                            PhoneNumber = "05550000001",
+                            Role = 2,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Öğretmen Adresi, Ankara",
+                            BirthDate = new DateTime(1985, 5, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "teacher@test.com",
+                            FirstName = "Ahmet",
+                            IdentityNumber = "22222222222",
+                            IsActive = true,
+                            LastName = "Öğretmen",
+                            Password = "$2a$11$NvCl1JGkAXKjipqedi6WQOUOHwaS7gv9IF6nqNp4fJH9lM86A6y6S",
+                            PhoneNumber = "05550000002",
+                            Role = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "Öğretmen Adresi, İzmir",
+                            BirthDate = new DateTime(1988, 8, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "ayse@test.com",
+                            FirstName = "Ayşe",
+                            IdentityNumber = "33333333333",
+                            IsActive = true,
+                            LastName = "Öğretmen",
+                            Password = "$2a$11$LD7xMBfilYynMPILsZEOHuaRcyKDmVww2gJUhBiUzWnBRDaQsWiqC",
+                            PhoneNumber = "05550000003",
+                            Role = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "Öğretmen Adresi, Bursa",
+                            BirthDate = new DateTime(1982, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "mehmet@test.com",
+                            FirstName = "Mehmet",
+                            IdentityNumber = "44444444444",
+                            IsActive = true,
+                            LastName = "Öğretmen",
+                            Password = "$2a$11$oEsmoAnthBBK3uV8atDXxOKEupraMn5j1iaN6dzUmB4BZZw40Md9m",
+                            PhoneNumber = "05550000004",
+                            Role = 1,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "Öğrenci Adresi, İstanbul",
+                            BirthDate = new DateTime(2000, 3, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "student@test.com",
+                            FirstName = "Emre",
+                            IdentityNumber = "55555555555",
+                            IsActive = true,
+                            LastName = "Öğrenci",
+                            Password = "$2a$11$pwT8fIleeb321pG9LquXi.vM0bNKg38fxyfbS4m1a.B3THbG1x5km",
+                            PhoneNumber = "05550000005",
+                            Role = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Address = "Öğrenci Adresi, Ankara",
+                            BirthDate = new DateTime(2001, 7, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "zeynep@test.com",
+                            FirstName = "Zeynep",
+                            IdentityNumber = "66666666666",
+                            IsActive = true,
+                            LastName = "Öğrenci",
+                            Password = "$2a$11$GWmjGPrlVjYtc0sHn6KiBeX8CUVqkuYJd82I8qtDbdIuB/nEpajUG",
+                            PhoneNumber = "05550000006",
+                            Role = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Address = "Öğrenci Adresi, İzmir",
+                            BirthDate = new DateTime(1999, 11, 8, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "ali@test.com",
+                            FirstName = "Ali",
+                            IdentityNumber = "77777777777",
+                            IsActive = true,
+                            LastName = "Öğrenci",
+                            Password = "$2a$11$1WTzuDZKGpPcBjjIrk5FeeTz4d3Zbr25kRJJlyvKO7vEuSO3lzAJa",
+                            PhoneNumber = "05550000007",
+                            Role = 0,
+                            UpdatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("PusulaOBS.API.Models.Attendance", b =>

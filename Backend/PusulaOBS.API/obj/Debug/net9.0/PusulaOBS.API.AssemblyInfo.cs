@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PusulaOBS.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dbe03a9f21b64d5100fa509a179592d799cd4947")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5126f1f2a1632f54a09203c84d10676d1830774d")]
 [assembly: System.Reflection.AssemblyProductAttribute("PusulaOBS.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PusulaOBS.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

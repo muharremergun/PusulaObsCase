@@ -149,8 +149,8 @@ namespace PusulaOBS.API.Data
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // Seed data - disabled due to dynamic values
-            // SeedData(modelBuilder);
+            // Seed data
+            SeedData(modelBuilder);
         }
 
         private void SeedData(ModelBuilder modelBuilder)
@@ -164,10 +164,12 @@ namespace PusulaOBS.API.Data
                     Id = 1,
                     FirstName = "Admin",
                     LastName = "User",
-                    Email = "admin@pusula.edu.tr",
-                    Password = "admin123",
-                    PhoneNumber = "555-0001",
+                    Email = "admin@test.com",
+                    Password = "$2a$11$oT6H3LUpAlPVQnvmMM5JTO72YrRNbAiJrdX3z/X9NPxet4J2xHTZu",
+                    PhoneNumber = "05550000001",
                     IdentityNumber = "11111111111",
+                    BirthDate = new DateTime(1990, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Address = "Admin Adresi, İstanbul",
                     Role = UserRole.Admin,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -182,10 +184,12 @@ namespace PusulaOBS.API.Data
                     Id = 2,
                     FirstName = "Ahmet",
                     LastName = "Öğretmen",
-                    Email = "ahmet@pusula.edu.tr",
-                    Password = "ahmet123",
-                    PhoneNumber = "555-0002",
+                    Email = "teacher@test.com",
+                    Password = "$2a$11$NvCl1JGkAXKjipqedi6WQOUOHwaS7gv9IF6nqNp4fJH9lM86A6y6S",
+                    PhoneNumber = "05550000002",
                     IdentityNumber = "22222222222",
+                    BirthDate = new DateTime(1985, 5, 15, 0, 0, 0, DateTimeKind.Utc),
+                    Address = "Öğretmen Adresi, Ankara",
                     Role = UserRole.Teacher,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -196,10 +200,12 @@ namespace PusulaOBS.API.Data
                     Id = 3,
                     FirstName = "Ayşe",
                     LastName = "Öğretmen",
-                    Email = "ayse@pusula.edu.tr",
-                    Password = "ayse123",
-                    PhoneNumber = "555-0003",
+                    Email = "ayse@test.com",
+                    Password = "$2a$11$LD7xMBfilYynMPILsZEOHuaRcyKDmVww2gJUhBiUzWnBRDaQsWiqC",
+                    PhoneNumber = "05550000003",
                     IdentityNumber = "33333333333",
+                    BirthDate = new DateTime(1988, 8, 20, 0, 0, 0, DateTimeKind.Utc),
+                    Address = "Öğretmen Adresi, İzmir",
                     Role = UserRole.Teacher,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -210,10 +216,12 @@ namespace PusulaOBS.API.Data
                     Id = 4,
                     FirstName = "Mehmet",
                     LastName = "Öğretmen",
-                    Email = "mehmet@pusula.edu.tr",
-                    Password = "mehmet123",
-                    PhoneNumber = "555-0004",
+                    Email = "mehmet@test.com",
+                    Password = "$2a$11$oEsmoAnthBBK3uV8atDXxOKEupraMn5j1iaN6dzUmB4BZZw40Md9m",
+                    PhoneNumber = "05550000004",
                     IdentityNumber = "44444444444",
+                    BirthDate = new DateTime(1982, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                    Address = "Öğretmen Adresi, Bursa",
                     Role = UserRole.Teacher,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -228,10 +236,12 @@ namespace PusulaOBS.API.Data
                     Id = 5,
                     FirstName = "Emre",
                     LastName = "Öğrenci",
-                    Email = "emre@pusula.edu.tr",
-                    Password = "emre123",
-                    PhoneNumber = "555-0005",
+                    Email = "student@test.com",
+                    Password = "$2a$11$pwT8fIleeb321pG9LquXi.vM0bNKg38fxyfbS4m1a.B3THbG1x5km",
+                    PhoneNumber = "05550000005",
                     IdentityNumber = "55555555555",
+                    BirthDate = new DateTime(2000, 3, 15, 0, 0, 0, DateTimeKind.Utc),
+                    Address = "Öğrenci Adresi, İstanbul",
                     Role = UserRole.Student,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -242,10 +252,12 @@ namespace PusulaOBS.API.Data
                     Id = 6,
                     FirstName = "Zeynep",
                     LastName = "Öğrenci",
-                    Email = "zeynep@pusula.edu.tr",
-                    Password = "zeynep123",
-                    PhoneNumber = "555-0006",
+                    Email = "zeynep@test.com",
+                    Password = "$2a$11$GWmjGPrlVjYtc0sHn6KiBeX8CUVqkuYJd82I8qtDbdIuB/nEpajUG",
+                    PhoneNumber = "05550000006",
                     IdentityNumber = "66666666666",
+                    BirthDate = new DateTime(2001, 7, 22, 0, 0, 0, DateTimeKind.Utc),
+                    Address = "Öğrenci Adresi, Ankara",
                     Role = UserRole.Student,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -256,10 +268,12 @@ namespace PusulaOBS.API.Data
                     Id = 7,
                     FirstName = "Ali",
                     LastName = "Öğrenci",
-                    Email = "ali@pusula.edu.tr",
-                    Password = "ali123",
-                    PhoneNumber = "555-0007",
+                    Email = "ali@test.com",
+                    Password = "$2a$11$1WTzuDZKGpPcBjjIrk5FeeTz4d3Zbr25kRJJlyvKO7vEuSO3lzAJa",
+                    PhoneNumber = "05550000007",
                     IdentityNumber = "77777777777",
+                    BirthDate = new DateTime(1999, 11, 8, 0, 0, 0, DateTimeKind.Utc),
+                    Address = "Öğrenci Adresi, İzmir",
                     Role = UserRole.Student,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -276,6 +290,7 @@ namespace PusulaOBS.API.Data
                     EmployeeNumber = "T001",
                     Department = "Bilgisayar Mühendisliği",
                     Title = "Dr. Öğretim Üyesi",
+                    HireDate = new DateTime(2020, 9, 1, 0, 0, 0, DateTimeKind.Utc),
                     IsActive = true,
                     CreatedAt = seedDate,
                     UpdatedAt = seedDate
@@ -287,6 +302,7 @@ namespace PusulaOBS.API.Data
                     EmployeeNumber = "T002",
                     Department = "Matematik",
                     Title = "Dr. Öğretim Üyesi",
+                    HireDate = new DateTime(2019, 2, 15, 0, 0, 0, DateTimeKind.Utc),
                     IsActive = true,
                     CreatedAt = seedDate,
                     UpdatedAt = seedDate
@@ -298,6 +314,7 @@ namespace PusulaOBS.API.Data
                     EmployeeNumber = "T003",
                     Department = "Fizik",
                     Title = "Prof. Dr.",
+                    HireDate = new DateTime(2018, 1, 10, 0, 0, 0, DateTimeKind.Utc),
                     IsActive = true,
                     CreatedAt = seedDate,
                     UpdatedAt = seedDate
@@ -313,6 +330,7 @@ namespace PusulaOBS.API.Data
                     StudentNumber = "S001",
                     Department = "Bilgisayar Mühendisliği",
                     Class = "4. Sınıf",
+                    EnrollmentDate = new DateTime(2020, 9, 1, 0, 0, 0, DateTimeKind.Utc),
                     IsActive = true,
                     CreatedAt = seedDate,
                     UpdatedAt = seedDate
@@ -324,6 +342,7 @@ namespace PusulaOBS.API.Data
                     StudentNumber = "S002",
                     Department = "Bilgisayar Mühendisliği",
                     Class = "3. Sınıf",
+                    EnrollmentDate = new DateTime(2021, 9, 1, 0, 0, 0, DateTimeKind.Utc),
                     IsActive = true,
                     CreatedAt = seedDate,
                     UpdatedAt = seedDate
@@ -335,6 +354,7 @@ namespace PusulaOBS.API.Data
                     StudentNumber = "S003",
                     Department = "Matematik",
                     Class = "2. Sınıf",
+                    EnrollmentDate = new DateTime(2022, 9, 1, 0, 0, 0, DateTimeKind.Utc),
                     IsActive = true,
                     CreatedAt = seedDate,
                     UpdatedAt = seedDate
@@ -351,6 +371,8 @@ namespace PusulaOBS.API.Data
                     Description = "Temel programlama kavramları ve C# dili",
                     Credits = 4,
                     TeacherId = 1,
+                    StartDate = new DateTime(2024, 9, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2024, 12, 31, 0, 0, 0, DateTimeKind.Utc),
                     Status = CourseStatus.InProgress,
                     IsActive = true,
                     CreatedAt = seedDate,
@@ -364,8 +386,159 @@ namespace PusulaOBS.API.Data
                     Description = "Temel veri yapıları ve algoritmalar",
                     Credits = 3,
                     TeacherId = 1,
+                    StartDate = new DateTime(2025, 2, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2025, 5, 31, 0, 0, 0, DateTimeKind.Utc),
                     Status = CourseStatus.NotStarted,
                     IsActive = true,
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                }
+            );
+
+            // Enrollments - Öğrencileri derslere kaydet
+            modelBuilder.Entity<Enrollment>().HasData(
+                // Programlama Temelleri dersine kayıtlı öğrenciler
+                new Enrollment
+                {
+                    Id = 1,
+                    StudentId = 1, // Emre
+                    CourseId = 1,  // Programlama Temelleri
+                    EnrollmentDate = new DateTime(2024, 9, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Status = EnrollmentStatus.Active,
+                    Grade = 85,
+                    Comment = "Çok başarılı bir öğrenci. Kodlama konusunda yetenekli.",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Enrollment
+                {
+                    Id = 2,
+                    StudentId = 2, // Zeynep
+                    CourseId = 1,  // Programlama Temelleri
+                    EnrollmentDate = new DateTime(2024, 9, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Status = EnrollmentStatus.Active,
+                    Grade = 92,
+                    Comment = "Mükemmel performans. Ödevleri zamanında teslim ediyor.",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Enrollment
+                {
+                    Id = 3,
+                    StudentId = 3, // Ali
+                    CourseId = 1,  // Programlama Temelleri
+                    EnrollmentDate = new DateTime(2024, 9, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Status = EnrollmentStatus.Active,
+                    Grade = 78,
+                    Comment = "İyi çalışıyor ama daha fazla pratik yapması gerekiyor.",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                }
+            );
+
+            // Attendance - Devamsızlık kayıtları
+            modelBuilder.Entity<Attendance>().HasData(
+                // Emre'nin devamsızlık kayıtları
+                new Attendance
+                {
+                    Id = 1,
+                    StudentId = 1, // Emre
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 15, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Present,
+                    Note = "Derse katıldı",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Attendance
+                {
+                    Id = 2,
+                    StudentId = 1, // Emre
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 22, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Late,
+                    Note = "10 dakika geç geldi",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Attendance
+                {
+                    Id = 3,
+                    StudentId = 1, // Emre
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 29, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Present,
+                    Note = "Derse katıldı",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+
+                // Zeynep'in devamsızlık kayıtları
+                new Attendance
+                {
+                    Id = 4,
+                    StudentId = 2, // Zeynep
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 15, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Present,
+                    Note = "Derse katıldı",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Attendance
+                {
+                    Id = 5,
+                    StudentId = 2, // Zeynep
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 22, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Present,
+                    Note = "Derse katıldı",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Attendance
+                {
+                    Id = 6,
+                    StudentId = 2, // Zeynep
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 29, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Excused,
+                    Note = "Hastalık nedeniyle mazeretli",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+
+                // Ali'nin devamsızlık kayıtları
+                new Attendance
+                {
+                    Id = 7,
+                    StudentId = 3, // Ali
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 15, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Present,
+                    Note = "Derse katıldı",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Attendance
+                {
+                    Id = 8,
+                    StudentId = 3, // Ali
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 22, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Absent,
+                    Note = "Devamsız",
+                    CreatedAt = seedDate,
+                    UpdatedAt = seedDate
+                },
+                new Attendance
+                {
+                    Id = 9,
+                    StudentId = 3, // Ali
+                    CourseId = 1,  // Programlama Temelleri
+                    Date = new DateTime(2024, 9, 29, 0, 0, 0, DateTimeKind.Utc),
+                    Status = AttendanceStatus.Present,
+                    Note = "Derse katıldı",
                     CreatedAt = seedDate,
                     UpdatedAt = seedDate
                 }
